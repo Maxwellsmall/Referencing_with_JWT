@@ -1,0 +1,9 @@
+net start MongoDB
+net stop MongoDB
+cd "C:\Program Files\MongoDB\Server\8.0\bin"
+icacls "C:\Program Files\MongoDB\Server\8.0\data" /grant "NT AUTHORITY\SYSTEM":F /T
+icacls "C:\Program Files\MongoDB\Server\8.0\log" /grant "NT AUTHORITY\SYSTEM":F /T
+mongod.exe --dbpath "C\data\db"
+mkdir C:\data\db
+mongod.exe --config "C:\Program Files\MongoDB\Server\8.0\bin\mongod.cfg" --install --serviceName "MongoDB"
+net start MongoDB
